@@ -1,8 +1,6 @@
 # Go RESTful API — Gin + MySQL
 
 Aplikasi RESTful API menggunakan **Go**, framework **Gin**, dan database **MySQL**.  
-Mengimplementasikan API spec dari [ProgrammerZamanNow](https://github.com/ProgrammerZamanNow/belajar-nodejs-restful-api).
-
 ---
 
 ## Daftar Isi
