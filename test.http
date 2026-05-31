@@ -1,0 +1,195 @@
+### =========================================
+### CONFIGURATION
+### =========================================
+
+@host = http://localhost:8080
+@token = 926fdfbb-17fe-4ada-be86-8884073f77a6
+@contactId = 1
+@addressId = 1
+
+### =========================================
+### USER API
+### =========================================
+
+### Register User
+POST {{host}}/api/users
+Content-Type: application/json
+
+{
+    "username": "pzn",
+    "password": "rahasia",
+    "name": "Programmer Zaman Now"
+}
+
+###
+
+### Login User
+POST {{host}}/api/users/login
+Content-Type: application/json
+
+{
+    "username": "Andy",
+    "password": "1234"
+}
+
+###
+
+### Get Current User
+GET {{host}}/api/users/current
+Authorization: {{token}}
+
+###
+
+### Update Current User
+PATCH {{host}}/api/users/current
+Authorization: {{token}}
+Content-Type: application/json
+
+{
+    "name": "Andy Tamvan"
+}
+
+###
+
+### Update Password
+PATCH {{host}}/api/users/current
+Authorization: {{token}}
+Content-Type: application/json
+
+{
+    "password": "1234"
+}
+
+###
+
+### Logout
+DELETE {{host}}/api/users/logout
+Authorization: {{token}}
+
+###
+
+### =========================================
+### CONTACT API
+### =========================================
+
+### Create Contact
+POST {{host}}/api/contacts
+Authorization: {{token}}
+Content-Type: application/json
+
+{
+    "first_name": "Eko",
+    "last_name": "Khannedy",
+    "email": "eko@pzn.com",
+    "phone": "08123456789"
+}
+
+###
+
+### Search Contact
+GET {{host}}/api/contacts
+Authorization: {{token}}
+
+###
+
+### Search Contact By Name
+GET {{host}}/api/contacts?name=Eko
+Authorization: {{token}}
+
+###
+
+### Search Contact By Email
+GET {{host}}/api/contacts?email=eko@pzn.com
+Authorization: {{token}}
+
+###
+
+### Search Contact By Phone
+GET {{host}}/api/contacts?phone=08123456789
+Authorization: {{token}}
+
+###
+
+### Search Contact Pagination
+GET {{host}}/api/contacts?page=1&size=10
+Authorization: {{token}}
+
+###
+
+### Get Contact By ID
+GET {{host}}/api/contacts/{{contactId}}
+Authorization: {{token}}
+
+###
+
+### Update Contact
+PUT {{host}}/api/contacts/{{contactId}}
+Authorization: {{token}}
+Content-Type: application/json
+
+{
+    "first_name": "Eko Updated",
+    "last_name": "Khannedy",
+    "email": "eko.updated@pzn.com",
+    "phone": "089999999999"
+}
+
+###
+
+### Delete Contact
+DELETE {{host}}/api/contacts/{{contactId}}
+Authorization: {{token}}
+
+###
+
+### =========================================
+### ADDRESS API
+### =========================================
+
+### Create Address
+POST {{host}}/api/contacts/{{contactId}}/addresses
+Authorization: {{token}}
+Content-Type: application/json
+
+{
+    "street": "Jl. Sudirman No. 1",
+    "city": "Jakarta",
+    "province": "DKI Jakarta",
+    "country": "Indonesia",
+    "postal_code": "10110"
+}
+
+###
+
+### List Address
+GET {{host}}/api/contacts/{{contactId}}/addresses
+Authorization: {{token}}
+
+###
+
+### Get Address By ID
+GET {{host}}/api/contacts/{{contactId}}/addresses/{{addressId}}
+Authorization: {{token}}
+
+###
+
+### Update Address
+PUT {{host}}/api/contacts/{{contactId}}/addresses/{{addressId}}
+Authorization: {{token}}
+Content-Type: application/json
+
+{
+    "street": "Jl. Gatot Subroto No. 99",
+    "city": "Jakarta Selatan",
+    "province": "DKI Jakarta",
+    "country": "Indonesia",
+    "postal_code": "12930"
+}
+
+###
+
+### Delete Address
+DELETE {{host}}/api/contacts/{{contactId}}/addresses/{{addressId}}
+Authorization: {{token}}
+
+###
